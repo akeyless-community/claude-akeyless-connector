@@ -49,7 +49,7 @@
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.29.0",
     "akeyless": "^5.0.26",
-    "akeyless-cloud-id": "^1.0.0",
+    "akeyless-cloud-id": "^2.6.0",
     "zod": "^3.23.8"
   },
   "devDependencies": {
