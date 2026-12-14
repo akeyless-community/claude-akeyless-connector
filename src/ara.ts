@@ -136,6 +136,15 @@ export function buildAraListItemsBody(
   return body;
 }
 
+/**
+ * Copy of a list-items request body that is safe to return to the model/user:
+ * session credentials (token, uid-token) are removed, query fields are kept.
+ */
+export function redactListItemsRequest(body: Record<string, unknown>): Record<string, unknown> {
+  const { token: _token, 'uid-token': _uidToken, ...safe } = body;
+  return safe;
+}
+
 /** Diagnostic fallback: same types without the ARA server-side filter. */
 export function buildDiagnosticListItemsBody(
   token: string,
