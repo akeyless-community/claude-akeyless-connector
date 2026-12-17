@@ -1,6 +1,6 @@
 {
   "name": "@akeyless-community/claude-connector",
-  "version": "0.4.2",
+  "version": "0.4.3",
   "description": "Akeyless Agentic Runtime Authority MCP connector for Claude Desktop — SDK-based, no CLI required",
   "license": "MIT",
   "author": "Akeyless Community",
