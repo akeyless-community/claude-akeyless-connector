@@ -4,6 +4,7 @@ import {
   buildGatewayAuthHeader,
   buildAraListItemsBody,
   buildDiagnosticListItemsBody,
+  redactListItemsRequest,
   diagnoseAraList,
   mapAraSecrets,
   postListSubTools,
@@ -139,7 +140,7 @@ export class AkeylessClient {
         gateway_api_url: this.config.gatewayUrl,
         ara_gateway_url: this.config.araGatewayUrl,
         access_id: this.config.accessId,
-        list_items_request: araRequestBody,
+        list_items_request: redactListItemsRequest(araRequestBody),
         troubleshooting,
       },
     };
