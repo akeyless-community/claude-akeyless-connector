@@ -53,31 +53,22 @@ function resolveUidToken(config: AkeylessConfig): string {
   return readUidTokenFromFile(config.uidTokenFile ?? '');
 }
 
-function getCloudId(
+async function getCloudId(
   provider: NonNullable<AkeylessConfig['cloudProvider']>,
   explicitCloudId?: string,
 ): Promise<string> {
   if (explicitCloudId?.trim()) {
-    return Promise.resolve(explicitCloudId.trim());
+    return explicitCloudId.trim();
   }
 
-  return new Promise((resolve, reject) => {
-    akeylessCloudId.getCloudId(provider, '', (err, res) => {
-      if (err) {
-        reject(err);
-        return;
-      }
-      if (!res?.trim()) {
-        reject(
-          new Error(
-            `akeyless-cloud-id returned an empty cloud ID for provider "${provider}".`,
-          ),
-        );
-        return;
-      }
-      resolve(res.trim());
-    });
-  });
+  // akeyless-cloud-id v2 is Promise-based and ignores any callback argument.
+  const cloudId = await akeylessCloudId.getCloudId(provider);
+  if (!cloudId?.trim()) {
+    throw new Error(
+      `akeyless-cloud-id returned an empty cloud ID for provider "${provider}".`,
+    );
+  }
+  return cloudId.trim();
 }
 
 export async function authenticate(

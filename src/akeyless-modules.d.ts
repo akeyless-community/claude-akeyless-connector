@@ -23,9 +23,13 @@ declare module 'akeyless' {
 }
 
 declare module 'akeyless-cloud-id' {
+  /**
+   * v2 API: Promise-based. Resolves to a base64 cloud-id (empty string for
+   * `access_key`). `param` is an optional provider parameter (Azure object id /
+   * GCP audience). Any callback argument is ignored by the library.
+   */
   export function getCloudId(
-    provider: string,
-    param: string,
-    callback: (err: Error | undefined, res: string | undefined) => void,
-  ): void;
+    provider: 'aws_iam' | 'azure_ad' | 'gcp' | 'access_key' | (string & {}),
+    param?: string,
+  ): Promise<string>;
 }
